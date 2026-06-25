@@ -16,10 +16,12 @@ the first task.
 python - <<'PY'
 import asyncio
 import os
+import sys
 from pathlib import Path
 
 from playwright.async_api import async_playwright
 
+sys.stdout.reconfigure(encoding="utf-8")
 WORKSPACE = Path(os.environ.get("WORKSPACE_DIR", "."))
 SCREENSHOTS = WORKSPACE / "screenshots"
 SCREENSHOTS.mkdir(parents=True, exist_ok=True)
@@ -128,9 +130,11 @@ Guidelines for the interactive path:
 
 ```python
 import asyncio, os
+import sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 
+sys.stdout.reconfigure(encoding="utf-8")
 RUN_DIR = Path(__file__).parent
 SCREENSHOTS = RUN_DIR / "screenshots"
 SCREENSHOTS.mkdir(parents=True, exist_ok=True)
